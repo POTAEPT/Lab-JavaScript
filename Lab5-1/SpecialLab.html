@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Lab</title>
+</head>
+<body>
+    <p>เปิด Console เพื่อดูผลลัพธ์ </p>
+    <script>
+        //sec 2
+        const students = [
+        "682110160",
+        "682110161",
+        "682110164",
+        "682110168",
+        "682110170",
+        "682110175",
+        "682110179",
+        "682110181",
+        "682110182",
+        "682110183",
+        "682110186",
+        "682110188",
+        "682110189",
+        "682110192",
+        "682110193",
+        "682110194",
+        "682110195",
+        "682110197",
+        "682110200",
+        "682110201"
+        ]
+        //สลับเปลี่บนลำดับของนักเรียนใน array 
+        function randomStudent(array) {
+            let newArray = [...array]; 
+            for (let i = 0; i < newArray.length; i = i + 1) {
+                let randomIndex = Math.floor(Math.random() * newArray.length);
+                let temp = newArray[i]; 
+                newArray[i] = newArray[randomIndex];
+                newArray[randomIndex] = temp; 
+            }
+            return newArray; 
+        }
+
+        let shuffledStudents = randomStudent(students);
+        let groupSize = 5;
+        let numGroups = Math.floor (shuffledStudents.length / groupSize);
+        let reminder = shuffledStudents.length % groupSize;
+
+        console.log("กำหนด:", groupSize ,"คนต่อกลุ่ม");
+        console.log("แบ่งได้:", numGroups,"กลุ่ม");
+        console.log("เหลือ:", reminder,"คน");
+
+        let groups = [];
+        for (let i = 0; i < numGroups; i = i + 1) {
+            groups.push([]); 
+        }
+
+        let currentBox = 0; 
+        for (let i = 0; i < shuffledStudents.length; i = i + 1) {
+            
+            groups[currentBox].push(shuffledStudents[i]);
+            
+            currentBox = currentBox + 1;
+            
+            if (currentBox === numGroups) {
+                currentBox = 0;
+            }
+        }
+
+        for (let i = 0; i < groups.length; i = i + 1) {
+            console.log("กลุ่มที่", i + 1, "มี", groups[i].length, "คน ได้แก่:");
+            console.log(groups[i]);
+        }
+    </script>
+</body>
+</html>
